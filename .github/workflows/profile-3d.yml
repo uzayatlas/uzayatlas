@@ -1,7 +1,7 @@
 name: GitHub-Profile-3D-Contrib
 on:
   schedule:
-    - cron: "31 7 * * *"
+    - cron: "41 4,13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
       - name: Commit & Push
         env:
-          MESSAGE: GitHub 3D Profile (automated)
+          MESSAGE: GitHub 3D Profile
           EMAIL: ${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com
         run: |
           git config user.name "$GITHUB_REPOSITORY_OWNER"
@@ -28,6 +28,6 @@ jobs:
           test -d profile-3d-contrib
           git add -- profile-3d-contrib
           git diff --cached --quiet && exit 0
-          git commit -m "$MESSAGE" -m "Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          git commit -m "$MESSAGE"
           git pull --rebase
           git push

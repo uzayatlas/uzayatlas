@@ -1,7 +1,7 @@
 name: GitHub metrics
 on:
   schedule:
-    - cron: "21 6,18 * * *"
+    - cron: "21 1,6,11,16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
           plugin_isocalendar_duration: full-year
       - name: Commit & Push
         env:
-          MESSAGE: Update metrics.svg (automated)
+          MESSAGE: Update metrics.svg - [Skip GitHub Action]
           EMAIL: ${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com
         run: |
           git config user.name "$GITHUB_REPOSITORY_OWNER"
@@ -34,7 +34,7 @@ jobs:
           cp /metrics_renders/metrics.svg metrics.svg
           git add -- metrics.svg
           git diff --cached --quiet && exit 0
-          git commit -m "$MESSAGE" -m "Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          git commit -m "$MESSAGE"
           git pull --rebase
           git push
 
@@ -57,7 +57,7 @@ jobs:
           plugin_followup: yes
       - name: Commit & Push
         env:
-          MESSAGE: Update metrics.detailed.svg (automated)
+          MESSAGE: Update metrics.detailed.svg - [Skip GitHub Action]
           EMAIL: ${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com
         run: |
           git config user.name "$GITHUB_REPOSITORY_OWNER"
@@ -65,6 +65,6 @@ jobs:
           cp /metrics_renders/metrics.detailed.svg metrics.detailed.svg
           git add -- metrics.detailed.svg
           git diff --cached --quiet && exit 0
-          git commit -m "$MESSAGE" -m "Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          git commit -m "$MESSAGE"
           git pull --rebase
           git push
