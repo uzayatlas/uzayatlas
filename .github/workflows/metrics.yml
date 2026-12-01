@@ -26,7 +26,7 @@ jobs:
           plugin_isocalendar_duration: full-year
       - name: Commit & Push
         env:
-          MESSAGE: Update metrics.svg - [Skip GitHub Action]
+          MESSAGE: Update metrics.svg
           EMAIL: ${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com
         run: |
           git config user.name "$GITHUB_REPOSITORY_OWNER"
@@ -57,7 +57,7 @@ jobs:
           plugin_followup: yes
       - name: Commit & Push
         env:
-          MESSAGE: Update metrics.detailed.svg - [Skip GitHub Action]
+          MESSAGE: Update metrics.detailed.svg
           EMAIL: ${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com
         run: |
           git config user.name "$GITHUB_REPOSITORY_OWNER"
