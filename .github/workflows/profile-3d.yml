@@ -1,0 +1,33 @@
+name: GitHub-Profile-3D-Contrib
+on:
+  schedule:
+    - cron: "31 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-cards
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          USERNAME: ${{ github.repository_owner }}
+      - name: Commit & Push
+        env:
+          MESSAGE: GitHub 3D Profile (automated)
+          EMAIL: ${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com
+        run: |
+          git config user.name "$GITHUB_REPOSITORY_OWNER"
+          git config user.email "$EMAIL"
+          test -d profile-3d-contrib
+          git add -- profile-3d-contrib
+          git diff --cached --quiet && exit 0
+          git commit -m "$MESSAGE" -m "Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          git pull --rebase
+          git push
