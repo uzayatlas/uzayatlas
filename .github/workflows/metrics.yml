@@ -1,7 +1,7 @@
 name: GitHub metrics
 on:
   schedule:
-    - cron: "21 1,6,11,16 * * *"
+    - cron: "17 1,6,11,16 * * *"
   workflow_dispatch:
 
 permissions:

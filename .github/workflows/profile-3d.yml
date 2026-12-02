@@ -1,7 +1,7 @@
 name: GitHub-Profile-3D-Contrib
 on:
   schedule:
-    - cron: "41 4,13 * * *"
+    - cron: "37 4,13 * * *"
   workflow_dispatch:
 
 permissions:
